@@ -2,7 +2,7 @@ const {SUPABASE_URL:url,SUPABASE_PUBLISHABLE_KEY:apikey,KALMORA_OWNER_ID:owner}=
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
  const raw=req.headers.cookie?.match(/(?:^|;\s*)km=([^;]+)/)?.[1]
- if(!raw||!url||!apikey||!owner)return res.status(401).send('Entre novamente na central.')
+ if(!raw||!url||!apikey||!owner)return req.query.file==='index.html'?res.redirect(303,'/'):res.status(401).send('Entre novamente na central.')
  const headers={apikey,Authorization:'Bearer '+decodeURIComponent(raw)}
  const auth=await fetch(url+'/auth/v1/user',{headers})
  if(!auth.ok||(await auth.json()).id!==owner)return res.status(403).end()
@@ -20,7 +20,7 @@ module.exports=async(req,res)=>{
  }
  if(req.method!=='GET'||typeof path!=='string'||! /^(index\.html|acervo\.js|(videos|materiais)\/[a-zA-Z0-9_-]+\.(mp4|pdf|html|csv|srt|txt|zip|png))$/.test(path))return res.status(404).end()
  const object='kalmora/'+owner+'/'+path
- if(path.includes('/')){
+ if(path.includes('/')&&!path.endsWith('.html')){
   const r=await fetch(url+'/storage/v1/object/sign/'+object,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:600})})
   if(!r.ok)return res.status(404).end()
   const {signedURL}=await r.json()
