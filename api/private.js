@@ -30,5 +30,5 @@ module.exports=async(req,res)=>{
  if(!r.ok)return res.status(404).send('Acervo privado pendente.')
  res.setHeader('Content-Type',path.endsWith('js')?'text/javascript; charset=utf-8':'text/html; charset=utf-8')
  const text=await r.text()
- res.send(path==='index.html'?text.replace('</footer>','<button onclick="fetch(\'/api/session\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body:JSON.stringify({logout:true})}).then(()=>location.replace(\'/\'))">Sair da sessão</button></footer>'):text)
+ res.send(path==='index.html'?text.replace('</html>','<script src="/ops.js"></script></html>').replace(/Área local da Kalmora.*?WhatsApp./,'Plano privado · Exporte uma cópia antes de importar dados.').replace('</footer>','<button onclick="fetch(\'/api/session\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body:JSON.stringify({logout:true})}).then(()=>location.replace(\'/\'))">Sair da sessão</button></footer>'):text)
 }

@@ -1,0 +1,1 @@
+{"name":"central-kalmora","private":true,"version":"2.0.0","dependencies":{"@ffmpeg-installer/ffmpeg":"1.1.0","@resvg/resvg-js":"2.6.2","stripe":"^20.0.0"}}
