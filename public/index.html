@@ -1,0 +1,7 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Central Kalmora</title>
+<style>body{margin:0;background:linear-gradient(140deg,#081b2c,#143747 60%,#0a574e);color:white;font:16px/1.55 system-ui;min-height:100vh;display:grid;place-content:center}main{max-width:450px;padding:30px}b,a{color:#7af3cd}b{letter-spacing:6px}h1{font-size:38px}label{display:block}input,button{width:100%;padding:14px;border:0;border-radius:10px;box-sizing:border-box;margin:7px 0 17px;font:inherit}button{background:#77f2c6;font-weight:bold;cursor:pointer}p{color:#cbdce0}</style>
+<main><b>KALMORA</b><h1>Central criativa</h1><p>Planejamento, acervo e aprovações da equipe.</p><form><label>E-mail<input type=email required autocomplete=username></label><label>Senha<input type=password required autocomplete=current-password></label><button>Entrar na central</button></form><p id=info role=status></p><a href="/agente.html">Abrir agente de desempenho local →</a></main>
+<script>
+const f=document.querySelector('form'),msg=document.querySelector('#info')
+f.onsubmit=async e=>{e.preventDefault();msg.textContent='Verificando acesso…';try{const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f[0].value,password:f[1].value})});f[1].value='';if(r.ok)location.href='/studio';else msg.textContent=r.status===503?'Configuração do Supabase pendente.':'Entrada indisponível. Verifique o acesso.'}catch{msg.textContent='Falha na conexão.'}}
+</script></html>

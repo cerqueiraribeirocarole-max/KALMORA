@@ -1,0 +1,27 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kalmora • Agente de desempenho</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f5;color:#122f3a;font:16px/1.5 system-ui}header{background:#0a2131;color:white}main,header div{max-width:1080px;margin:auto;padding:24px}header div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{letter-spacing:4px}header a{color:#80f6c9}h1{font-size:clamp(27px,5vw,43px);line-height:1.1;letter-spacing:-1.4px}h2{font-size:21px;margin:4px 0 10px}small,p{color:#486171}article,details{background:white;border:1px solid #d7e6e4;padding:21px;border-radius:18px;margin:15px 0}summary{cursor:pointer;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin:14px 0}input,select,button,textarea{font:inherit;border:1px solid #c0d5d4;border-radius:10px;padding:10px;width:100%;background:white;color:inherit}button{background:#0a6757;color:white;width:auto;cursor:pointer;font-weight:600;border:0}button.alt{color:#0a5448;background:#e1f7ec}label{font-size:14px;font-weight:500}mark{background:#dff8ec;color:#135b51;border-radius:8px;padding:4px 9px}aside{background:linear-gradient(115deg,#0c2537,#104e4e);color:white;padding:22px;border-radius:14px;margin:12px 0}aside b{color:#76f6cc}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid #d7e6e4}td button{padding:6px}a{color:#076651}textarea{height:104px}#error{color:#913932} @media print{button,details,form,.flex a{display:none}aside,aside b{color:black}}
+</style>
+<header><div><b>KALMORA</b><a href="index.html">← Central</a></div></header>
+<main><mark>ANÁLISE DE CONTEÚDO</mark><h1>O que vale repetir?</h1>
+<p>Agente por regras · Dados manuais por publicação. Selecione a mesma janela após a postagem. Campos em branco ficam fora da conta.</p>
+<article><div class=grid>
+<label>Rede<select id=net><option>Instagram</option><option>TikTok</option></select></label>
+<label>Janela<select id=age><option>24 horas</option><option>7 dias</option></select></label>
+<label>Distribuição<select id=mode><option>Orgânica</option><option>Paga</option></select></label>
+<label>Comparar por<select id=goal><option value=leads>Contatos por mil</option><option value=views>Visualizações</option><option value=hold>Retenção aos 3s (%)</option><option value=end>Conclusão (%)</option><option value=shares>Compartilhamentos por mil</option><option value=sales>Pilotos pagos por mil</option></select></label></div>
+<div id=report></div><div style="overflow:auto" id=table></div>
+<p><small>As taxas usam visualizações como denominador. Em mídia paga, o resultado não mede retorno sobre o investimento. Compare orçamentos semelhantes. As recomendações são hipóteses de teste.</small></p>
+<div class=flex><button onclick="window.print()" class=alt>Imprimir relatório</button><button onclick="exportData()">Exportar medições</button></div></article>
+<details open><summary>Registrar uma medição</summary><form id=entry><p id=context></p>
+<div class=grid><label>Vídeo<select id=clip></select></label><label>ID ou link fixo do post<input id=post required maxlength=240 placeholder="Identificador da rede"></label><label>Data da publicação<input type=date id=date required></label><label>Tipo de abertura<select id=hook><option>Conflito</option><option>Pergunta</option><option>Demonstração</option><option>Reviravolta</option><option>Outro</option></select></label></div>
+<div id=inputs class=grid></div>
+<label>O que aparece nos primeiros segundos?<input id=note maxlength=160 placeholder="Ex. A portaria ligando às 2h"></label>
+<p><small>Ao repetir o mesmo post, rede, distribuição e janela, você atualiza o registro. Informe zero somente quando o resultado for realmente zero.</small></p>
+<button>Salvar e analisar</button> <span id=error role=status></span></form></details>
+<article><span class=tag>ESTUDO CRIATIVO · EPISÓDIO 03</span><h2>A festa era mesmo no 302?</h2>
+<p>O síndico acusa, os hóspedes enviam uma foto da pizzaria e a festa é descoberta no andar de cima. O gráfico de ruído leva Ana a conferir antes de acusar. A medição sozinha não localiza a festa.</p>
+<aside><b>Próximo teste</b><br>A · “O síndico jurou que a festa era no apê da Ana.”<br>B · “Como eles estavam dando uma festa se estavam aqui?” Mostre a foto da pizza de imediato.</aside>
+<p>Mude só os primeiros três segundos. Preserve o desfecho e o convite para comentar KALMORA. Compare retenção aos 3 segundos e contatos por mil após 7 dias, na mesma rede. O episódio 01 testa conquista e frustração. O 02 responde à objeção de privacidade. Esses temas são diferentes e não isolam o efeito da abertura.</p></article>
+<details><summary>Dados e privacidade</summary><p id=storage>Dados locais neste navegador. Nenhum acesso às redes sociais. A exportação de medições é separada da cópia da central. Não inclua dados pessoais.</p><label>Restaurar medições do agente<input type=file id=restore accept=".json"></label></details>
+</main><script src="catalogo.js"></script><script src="agente.js"></script></html>
